@@ -384,6 +384,124 @@
   footer p{font-size:13px;line-height:1.7;max-width:52ch}
   footer .legal{width:100%;border-top:1px solid rgba(46,197,211,.22);padding-top:22px;font-size:12.5px}
 
+  /* ---------- Responsividade mobile (390px e 360px, telas baixas incluídas) ----------
+     Desktop intacto: tudo abaixo só vale até 860px.
+     Hero: dente inteiro e grande na zona superior, texto embaixo sem
+     sobreposição — o enquadramento do canvas é calculado em layout()
+     a partir da altura real do bloco de texto. */
+  @media (max-width:860px){
+    html,body{overflow-x:clip}
+
+    /* Splash */
+    .splash{gap:20px;padding:24px}
+    .splash .logo-card img{height:min(200px,32svh)}
+    .splash .slogan{font-size:11px;letter-spacing:.18em;line-height:1.8}
+
+    /* Nav: logo legível à esquerda, Agendar + menu agrupados à direita */
+    .nav{
+      gap:8px;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px));
+    }
+    .brand img{height:44px}
+    .btn-agendar{order:2;margin-left:auto;padding:0 16px;font-size:13.5px;min-height:44px}
+    .menu-btn{order:3;margin-left:0;width:44px;height:44px}
+    .mobile-menu{left:12px;right:12px}
+    .mobile-menu a{min-height:56px;padding:0 18px;font-size:23px}
+
+    /* Filme: pôster no mesmo recorte do canvas (dente grande, sem o vazio
+       de cima/baixo do quadro 9:16) */
+    .poster{
+      top:calc(var(--nav-h) + 10px);left:0;right:0;margin:0 auto;
+      width:min(94vw,max(190px,calc((100svh - 380px) * .78)));
+      height:auto;aspect-ratio:720/922;
+      object-fit:cover;object-position:50% 71%;
+    }
+    .film-text{
+      left:20px;right:20px;
+      bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      text-shadow:0 1px 18px rgba(3,18,22,.35);
+    }
+    .eyebrow{
+      font-size:11px;letter-spacing:.17em;gap:9px;
+      padding:8px 14px 8px 12px;margin-bottom:12px;max-width:100%;
+    }
+    .eyebrow::before{width:14px}
+    .band h1,.band h2{font-size:clamp(38px,10.8vw,47px);line-height:1.02}
+    .band .sub{margin-top:10px;font-size:15px;line-height:1.5;max-width:34ch}
+    .spiral{width:40px;height:40px;margin-top:10px}
+    .band-link{margin-top:12px;min-height:44px;font-size:15px}
+    .cta-wa{
+      margin-top:18px;width:100%;justify-content:center;
+      padding:0 18px;font-size:15.5px;min-height:54px;
+    }
+    .dots{margin-top:14px}
+
+    /* Painel e seções */
+    .panel{margin-top:-10svh;border-radius:26px 26px 0 0}
+    .wrap{padding:0 20px}
+    .sec{padding:56px 0}
+    .sec-eyebrow{font-size:11px;letter-spacing:.22em;margin-bottom:14px}
+    .sec h2{font-size:clamp(33px,9vw,40px);line-height:1.08}
+    .sec .lead{margin-top:14px;font-size:16px;line-height:1.6}
+
+    /* Tratamentos: coluna única, cards compactos, sem lift de hover no toque */
+    .cards{grid-template-columns:1fr;gap:16px;margin-top:36px}
+    .card{padding:26px 22px 28px;border-radius:20px}
+    .card:hover,.card-mini:hover{transform:none;box-shadow:none}
+    .card .icon{width:44px;height:44px;margin:16px 0 18px}
+    .card h3{font-size:28px}
+    .card p{font-size:15px}
+    .cards-more-title{margin-top:40px;font-size:11px;letter-spacing:.2em}
+    .cards-more{grid-template-columns:1fr;gap:14px;margin-top:20px}
+    .card-mini{padding:22px 20px 24px;border-radius:18px}
+    .card-mini h3{font-size:24px}
+    .card-mini p{font-size:14.5px}
+
+    /* Estrutura: 2 colunas enxutas, legenda sem estourar */
+    .tiles{gap:12px;margin-top:36px}
+    .tile{padding:14px;border-radius:16px}
+    .tile .t-name{font-size:19px}
+    .tile .t-note{font-size:11px;letter-spacing:.1em}
+    .tiles-note{margin-top:16px;font-size:13.5px}
+
+    /* Sobre */
+    .sobre .slogan-big{font-size:clamp(33px,9.2vw,41px);max-width:15ch}
+    .sobre .insta-pill{
+      max-width:100%;flex-wrap:wrap;justify-content:center;text-align:center;
+      padding:12px 18px;min-height:52px;border-radius:24px;
+      font-size:14px;line-height:1.4;margin-top:28px;
+    }
+    .sobre .insta-pill span{flex-basis:100%}
+
+    /* Contato: e-mail e endereço quebram dentro da tela */
+    .contact-list{margin-top:36px}
+    .contact-row{padding:20px 2px;gap:8px}
+    a.contact-row:hover{padding-left:2px}
+    .contact-row .k{font-size:11px;letter-spacing:.2em}
+    .contact-row .v{font-size:23px;overflow-wrap:anywhere}
+    .contact-row .v-long{font-size:20px;line-height:1.32}
+    .contact-row .v small{display:block;margin:7px 0 0;font-size:12.5px;line-height:1.55}
+
+    /* Rodapé empilhado */
+    footer{padding:44px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    footer .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+    footer .brand img{height:96px}
+  }
+
+  /* Telas baixas (navegador com barras, aparelhos menores):
+     capítulos mais compactos para o dente continuar grande e livre */
+  @media (max-width:860px) and (max-height:730px){
+    .film-text{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .eyebrow{margin-bottom:9px}
+    .band h1,.band h2{font-size:clamp(34px,9.6vw,40px)}
+    .band .sub{font-size:14.5px;margin-top:8px}
+    .spiral{display:none}
+    .band-link{margin-top:8px}
+    .cta-wa{margin-top:14px;min-height:50px}
+    .dots{margin-top:10px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .scroll-hint::after{animation:none}
@@ -700,6 +818,11 @@
   var frames = [], thumbs = [], loaded = false;
   var target = 0, current = 0, raf = null;
   var W = 0, H = 0, dpr = 1, rect = {x:0,y:0,w:0,h:0}, mobile = false;
+  var filmText = document.querySelector(".film-text");
+  /* Recorte da fonte: no mobile corta o vazio de cima/baixo do quadro 9:16
+     (o dente ocupa ~25%–85% da altura) para ele ficar inteiro e grande
+     na zona acima do texto; no desktop, quadro inteiro. */
+  var srcCrop = {x:0, y:0, w:1, h:1};
   var sharp = document.createElement("canvas");
   var sctx2 = sharp.getContext("2d");
   var maskGrad = null, maskGradSide = null;
@@ -714,10 +837,19 @@
 
     var ar = 720 / 1280; /* retrato 9:16 */
     if (mobile){
-      var w = W, h = w / ar;
-      if (h > H * 0.60){ h = H * 0.60; w = h * ar; }
-      rect = { x:(W - w) / 2, y:42, w:w, h:h };
+      /* Zona do dente = tela menos nav, menos a altura real do bloco de
+         texto e respiros: nunca atrás do nav, nunca sob o texto,
+         em 390px, 360px e telas baixas. */
+      srcCrop = {x:0, y:0.20, w:1, h:0.72};
+      var cropAr = 720 / (1280 * srcCrop.h);
+      var textH = filmText ? filmText.offsetHeight : 250;
+      var topZone = 74; /* nav de 64px + respiro */
+      var availH = Math.max(190, H - topZone - textH - 36);
+      var w = Math.min(W * 0.94, availH * cropAr);
+      var h = w / cropAr;
+      rect = { x:(W - w) / 2, y: topZone + Math.max(0, (availH - h) / 2), w:w, h:h };
     } else {
+      srcCrop = {x:0, y:0, w:1, h:1};
       var hh = H, ww = hh * ar;
       if (ww > W * 0.54){ ww = W * 0.54; hh = ww / ar; }
       rect = { x: W - ww + ww * 0.05, y:(H - hh) / 2, w:ww, h:hh };
@@ -729,12 +861,12 @@
       maskGrad = sctx2.createLinearGradient(0, 0, 0, sharp.height);
       maskGrad.addColorStop(0,    "rgba(0,0,0,0)");
       maskGrad.addColorStop(0.07, "rgba(0,0,0,1)");
-      maskGrad.addColorStop(0.84, "rgba(0,0,0,1)");
+      maskGrad.addColorStop(0.86, "rgba(0,0,0,1)");
       maskGrad.addColorStop(1,    "rgba(0,0,0,0)");
       maskGradSide = sctx2.createLinearGradient(0, 0, sharp.width, 0);
       maskGradSide.addColorStop(0,    "rgba(0,0,0,0)");
-      maskGradSide.addColorStop(0.14, "rgba(0,0,0,1)");
-      maskGradSide.addColorStop(0.86, "rgba(0,0,0,1)");
+      maskGradSide.addColorStop(0.10, "rgba(0,0,0,1)");
+      maskGradSide.addColorStop(0.90, "rgba(0,0,0,1)");
       maskGradSide.addColorStop(1,    "rgba(0,0,0,0)");
     } else {
       maskGradSide = null;
@@ -783,10 +915,16 @@
       sctx2.globalCompositeOperation = "source-over";
       sctx2.globalAlpha = 1;
       sctx2.clearRect(0, 0, sharp.width, sharp.height);
-      sctx2.drawImage(imgA, 0, 0, sharp.width, sharp.height);
+      sctx2.drawImage(imgA,
+        imgA.naturalWidth * srcCrop.x, imgA.naturalHeight * srcCrop.y,
+        imgA.naturalWidth * srcCrop.w, imgA.naturalHeight * srcCrop.h,
+        0, 0, sharp.width, sharp.height);
       if (imgB && imgB !== imgA){
         sctx2.globalAlpha = f;
-        sctx2.drawImage(imgB, 0, 0, sharp.width, sharp.height);
+        sctx2.drawImage(imgB,
+          imgB.naturalWidth * srcCrop.x, imgB.naturalHeight * srcCrop.y,
+          imgB.naturalWidth * srcCrop.w, imgB.naturalHeight * srcCrop.h,
+          0, 0, sharp.width, sharp.height);
         sctx2.globalAlpha = 1;
       }
       sctx2.globalCompositeOperation = "destination-in";
@@ -825,9 +963,10 @@
     var a1 = fade(p, -0.01, 0, 0.22, 0.32);
     var a2 = fade(p, 0.34, 0.44, 0.62, 0.70);
     var a3 = fade(p, 0.72, 0.82, 1.01, 1.02);
-    setBand(bands[0], a1, (1 - a1) * -26);
-    setBand(bands[1], a2, (p < 0.5 ? (1 - a2) * 26 : (1 - a2) * -26));
-    setBand(bands[2], a3, (1 - a3) * 26);
+    var drift = mobile ? 14 : 26; /* no mobile, sem empurrar o texto sobre o dente */
+    setBand(bands[0], a1, (1 - a1) * -drift);
+    setBand(bands[1], a2, (p < 0.5 ? (1 - a2) * drift : (1 - a2) * -drift));
+    setBand(bands[2], a3, (1 - a3) * drift);
     band3Alpha = a3;
 
     var active = p < 0.33 ? 0 : (p < 0.70 ? 1 : 2);
@@ -907,6 +1046,9 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function(){ layout(); draw(true); });
+  /* A fonte muda a altura do bloco de texto: recalcula a zona do dente. */
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(function(){ layout(); draw(true); });
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden) draw(true);
   });
